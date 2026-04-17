@@ -166,6 +166,7 @@ export async function fetchIssueDetails(
   description?: string | null | undefined
   url: string
   branchName: string
+  dueDate?: string | null
   state: { name: string; color: string }
   parent?: {
     identifier: string
@@ -208,6 +209,7 @@ export async function fetchIssueDetails(
           description
           url
           branchName
+          dueDate
           state {
             name
             color
@@ -271,6 +273,7 @@ export async function fetchIssueDetails(
           description
           url
           branchName
+          dueDate
           state {
             name
             color
@@ -445,6 +448,7 @@ export async function fetchIssuesForState(
           title
           priority
           estimate
+          dueDate
           assignee {
             initials
           }

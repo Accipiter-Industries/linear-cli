@@ -217,6 +217,10 @@ export const listCommand = new Command()
             ...issues.map((issue) => unicodeWidth(issue.state.name)),
           ),
         )
+        const DUE_DATE_WIDTH = Math.max(
+          3,
+          ...issues.map((issue) => unicodeWidth(issue.dueDate ?? "-")),
+        )
         const ASSIGNEE_WIDTH = 2 // fixed width for assignee initials
         const SPACE_WIDTH = 4
         const showAssigneeColumn = allAssignees || unassigned
@@ -235,6 +239,7 @@ export const listCommand = new Command()
           labels: string
           state: string
           timeAgo: string
+          dueDate: string
           estimate: number | null | undefined
           assignee?: string
         }
@@ -292,6 +297,7 @@ export const listCommand = new Command()
           }
           const updatedAt = new Date(issue.updatedAt)
           const timeAgo = getTimeAgo(updatedAt)
+          const dueDate = issue.dueDate ?? "-"
 
           const priorityStr = getPriorityDisplay(issue.priority)
 
@@ -313,13 +319,15 @@ export const listCommand = new Command()
             labels,
             state: statePadded,
             timeAgo,
+            dueDate,
             estimate: issue.estimate,
             assignee,
           }
         })
 
         const fixed = PRIORITY_WIDTH + ID_WIDTH + UPDATED_WIDTH + SPACE_WIDTH +
-          LABEL_WIDTH + ESTIMATE_WIDTH + STATE_WIDTH + SPACE_WIDTH +
+          LABEL_WIDTH + ESTIMATE_WIDTH + STATE_WIDTH + DUE_DATE_WIDTH +
+          SPACE_WIDTH +
           (showAssigneeColumn ? ASSIGNEE_WIDTH + SPACE_WIDTH : 0) // sum of fixed columns including spacing for estimate
         const PADDING = 1
         const maxTitleWidth = Math.max(
@@ -335,6 +343,7 @@ export const listCommand = new Command()
           padDisplay("E", ESTIMATE_WIDTH),
           ...(showAssigneeColumn ? [padDisplay("A", ASSIGNEE_WIDTH)] : []),
           padDisplay("STATE", STATE_WIDTH),
+          padDisplay("DUE", DUE_DATE_WIDTH),
           padDisplay(updatedHeader, UPDATED_WIDTH),
         ]
 
@@ -352,6 +361,7 @@ export const listCommand = new Command()
             labels,
             state,
             timeAgo,
+            dueDate,
             estimate,
             assignee,
           } = row
@@ -368,7 +378,7 @@ export const listCommand = new Command()
             padDisplay(identifier, ID_WIDTH)
           } ${truncTitle} ${labels} ${
             padDisplay(estimate?.toString() || "-", ESTIMATE_WIDTH)
-          } ${assigneeOutput}${state} ${
+          } ${assigneeOutput}${state} ${padDisplay(dueDate, DUE_DATE_WIDTH)} ${
             muted(padDisplay(timeAgo, UPDATED_WIDTH))
           }`
           outputLines.push(issueLine)

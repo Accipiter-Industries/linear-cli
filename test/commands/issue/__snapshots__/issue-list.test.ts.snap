@@ -30,3 +30,22 @@ Options:
 stderr:
 ""
 `;
+
+snapshot[`Issue List Command - Includes Due Date Column 1`] = `
+stdout:
+"◌   ID      TITLE                                                        LABELS E A  STATE   DUE        UPDATED    
+▄▆█ BIS-749 Linear CLI: surface due dates for issue list and issue vi...        - GN Backlog 2026-04-30 5 hours ago
+▄▆  BIS-748 Another task without a due date                                     - -  Todo    -          1 day ago  
+"
+stderr:
+""
+`;
+
+snapshot[`Issue List Command - Includes Due Date Column Without Assignee Column 1`] = `
+stdout:
+"◌   ID      TITLE                                                              LABELS E STATE   DUE        UPDATED    
+▄▆█ BIS-749 Linear CLI: surface due dates for issue list and issue view --json        - Backlog 2026-04-30 5 hours ago
+"
+stderr:
+""
+`;
